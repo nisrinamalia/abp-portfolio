@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Profesional - Nisrina Amalia Iffatunnisa</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-blue: #0062ff;
+        --secondary-blue: #00d2ff;
+        --deep-blue: #0f172a;
+        --soft-blue: #f0f7ff;
+        --glass: rgba(255, 255, 255, 0.85);
+        --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--deep-blue);
+        background-color: #ffffff;
+        line-height: 1.6;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .navbar-brand {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* --- Navbar --- */
+      .navbar {
+        padding: 25px 0;
+        transition: var(--transition);
+        background: transparent;
+      }
+      .navbar.scrolled {
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        padding: 12px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      }
+      .nav-link {
+        font-weight: 500;
+        color: var(--deep-blue) !important;
+        margin: 0 10px;
+      }
+
+      /* --- Hero Section --- */
+      .hero {
+        padding: 180px 0 100px;
+        background:
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(0, 98, 255, 0.08),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 10% 90%,
+            rgba(0, 210, 255, 0.05),
+            transparent 40%
+          );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+      .hero-text h4 {
+        color: var(--primary-blue);
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+      .hero-text h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+        background: linear-gradient(
+          135deg,
+          var(--deep-blue) 30%,
+          var(--primary-blue)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* --- Profile Blob --- */
+      .blob-img {
+        width: 100%;
+        max-width: 450px;
+        aspect-ratio: 1/1;
+        background: var(--primary-blue);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 30px 60px rgba(0, 98, 255, 0.15);
+        border: 8px solid rgba(255, 255, 255, 0.8);
+        animation: morph 8s ease-in-out infinite;
+      }
+      @keyframes morph {
+        0%,
+        100% {
+          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+        50% {
+          border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+        }
+      }
+      .blob-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* --- Timeline Section --- */
+      .section-padding {
+        padding: 100px 0;
+      }
+      .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        width: 3px;
+        background: var(--soft-blue);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .timeline-item {
+        width: 45%;
+        margin-bottom: 30px;
+        padding: 30px;
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid #f0f0f0;
+        position: relative;
+        transition: var(--transition);
+      }
+      .timeline-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .timeline-item.left {
+        float: left;
+        clear: both;
+        text-align: right;
+      }
+      .timeline-item.right {
+        float: right;
+        clear: both;
+        text-align: left;
+      }
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        background: var(--primary-blue);
+        border-radius: 50%;
+        top: 40px;
+      }
+      .timeline-item.left::after {
+        right: -35px;
+      }
+      .timeline-item.right::after {
+        left: -35px;
+      }
+
+      /* --- Cards --- */
+      .service-card {
+        background: #fff;
+        border: 1px solid rgba(0, 98, 255, 0.08);
+        padding: 40px;
+        border-radius: 24px;
+        transition: var(--transition);
+        height: 100%;
+      }
+      .service-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0, 98, 255, 0.08);
+        border-color: var(--primary-blue);
+      }
+
+      .icon-box {
+        width: 64px;
+        height: 64px;
+        background: var(--soft-blue);
+        color: var(--primary-blue);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 25px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .motivation-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 25px;
+        height: 100%;
+        border-left: 4px solid var(--primary-blue);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+      .motivation-card:hover {
+        transform: scale(1.03);
+        background: var(--soft-blue);
+      }
+      .motivation-card i {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        opacity: 0.1;
+        font-size: 1.2rem;
+      }
+
+      /* --- Skills --- */
+      .skill-pill {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 10px 22px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 0.85rem;
+        margin: 6px;
+        display: inline-block;
+        transition: var(--transition);
+        border: 1px solid transparent;
+      }
+      .skill-pill:hover {
+        background: var(--primary-blue);
+        color: #fff;
+        transform: translateY(-3px);
+      }
+
+      /* --- Buttons --- */
+      .btn-custom {
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .btn-primary-custom {
+        background: var(--primary-blue);
+        color: #fff;
+        border: none;
+        box-shadow: 0 10px 25px rgba(0, 98, 255, 0.2);
+      }
+      .btn-primary-custom:hover {
+        background: #0052d6;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(0, 98, 255, 0.3);
+      }
+      .btn-outline-custom {
+        border: 2px solid var(--primary-blue);
+        color: var(--primary-blue);
+      }
+      .btn-outline-custom:hover {
+        background: var(--primary-blue);
+        color: #fff;
+      }
+
+      @media (max-width: 768px) {
+        .hero-text h1 {
+          font-size: 2.8rem;
+        }
+        .timeline::before {
+          left: 20px;
+        }
+        .timeline-item {
+          width: 90%;
+          float: left !important;
+          text-align: left !important;
+          margin-left: 45px;
+        }
+        .timeline-item::after {
+          left: -33px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#"
+          >Nisrina<span class="text-primary">.</span></a
+        >
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education">Pendidikan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Keterampilan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">Deskripsi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#experience">Pengalaman</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#contact"
+                class="btn btn-dark text-white rounded-pill px-4 ms-lg-3"
+                >Let's Talk</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 hero-text text-center text-lg-start">
+            <h4 class="mb-3">Hai, Saya <span> Nisrina Amalia 👋</span></h4>
+            <h1>AI Enthusiast</h1>
+            <p class="lead text-muted mb-4 pe-lg-5">
+              Mahasiswa aktif Informatika tahun ketiga yang berfokus pada Data
+              Science dan Kecerdasan Buatan. Student ID 2311102156.
+            </p>
+            <div
+              class="d-flex gap-3 justify-content-center justify-content-lg-start"
+            >
+              <a href="#contact" class="btn btn-custom btn-primary-custom"
+                >Hubungi Saya <i class="fas fa-arrow-right ms-2"></i
+              ></a>
+              <a href="https://drive.google.com/file/d/1nkV5-LKVwrMBTJ4nCRuRGXyEH78DRx9k/view?usp=sharing" class="btn btn-custom btn-outline-custom"
+                ><i class="fas fa-download me-2"></i> CV</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-6 d-flex justify-content-center mt-5 mt-lg-0">
+            <div class="blob-img">
+              <img
+                src="assets/foto.jpeg"
+                alt="Nisrina's Profile"
+                onerror="
+                  this.src =
+                    'https://via.placeholder.com/450x450?text=Nisrina+Amalia'
+                "
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section-padding bg-light">
+      <div class="container">
+        <div class="section-header text-center mb-5">
+          <h4 class="text-primary fw-bold">Riwayat</h4>
+          <h2 class="fw-bold">Pendidikan</h2>
+        </div>
+        <div class="timeline clearfix">
+          <div class="timeline-item left">
+            <h5 class="fw-bold text-primary">2023 - Sekarang</h5>
+            <h5 class="fw-bold">Universitas Telkom (Kampus Purwokerto)</h5>
+            <p class="text-muted small">S1 Teknik Informatika</p>
+            <p class="small">
+              Fokus pada analisis data, Kecerdasan Buatan (AI), Basis Data &
+              SQL, serta Struktur Data.
+            </p>
+          </div>
+          <div class="timeline-item right">
+            <h5 class="fw-bold text-primary">2020 - 2023</h5>
+            <h5 class="fw-bold">SMK Telkom Purwokerto</h5>
+            <p class="text-muted small">Rekayasa Perangkat Lunak</p>
+            <p class="small">
+              Mempelajari fundamental pengembangan perangkat lunak, pemrograman
+              web, dan mobile.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center mb-5">
+          <h4 class="text-primary fw-bold">Keahlian</h4>
+          <h2 class="fw-bold">Fokus</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="service-card text-center">
+              <div class="icon-box"><i class="fas fa-brain"></i></div>
+              <h5 class="fw-bold">Data Science & AI</h5>
+              <p class="text-muted small">
+                Analisis data, visualisasi, dan penerapan konsep Machine
+                Learning dengan Python.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="service-card text-center">
+              <div class="icon-box"><i class="fas fa-pen-nib"></i></div>
+              <h5 class="fw-bold">UI/UX Design</h5>
+              <p class="text-muted small">
+                Merancang antarmuka yang intuitif dan estetik menggunakan Figma
+                dan Adobe XD.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="service-card text-center">
+              <div class="icon-box"><i class="fas fa-code"></i></div>
+              <h5 class="fw-bold">Web Development</h5>
+              <p class="text-muted small">
+                Membangun aplikasi web kustom menggunakan React, Node.js, dan
+                SQL.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-5">Skill & Kompetensi</h2>
+        <div class="d-flex flex-wrap justify-content-center">
+          <span class="skill-pill">Python (Data Science)</span>
+          <span class="skill-pill">SQL & PHP</span>
+          <span class="skill-pill">Java & Kotlin</span>
+          <span class="skill-pill">Machine Learning</span>
+          <span class="skill-pill">UI/UX Design (Figma)</span>
+          <span class="skill-pill">Bootstrap 5</span>
+          <span class="skill-pill">Git Version Control</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-padding bg-light">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-5 mb-lg-0">
+            <h4 class="text-primary fw-bold mb-2">Tentang Saya</h4>
+            <h2 class="fw-bold mb-4">
+              Membangun Masa Depan Dengan <span class="text-primary">Data</span>
+            </h2>
+            <p class="text-muted mb-4">
+              Saya mahasiswa Teknik Informatika yang aktif memimpin inisiatif
+              adopsi teknologi AI. Sebagai
+              <strong>Google Student Ambassador</strong>, saya percaya teknologi
+              harus inklusif.
+            </p>
+            <div
+              class="card bg-primary text-white p-4 border-0 rounded-4 shadow-lg"
+            >
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-trophy me-3 fs-4"></i>
+                <h5 class="fw-bold mb-0">Pencapaian Utama</h5>
+              </div>
+              <p class="mb-0 small opacity-90">
+                Top 20 Gemini Achiever dari 800 Google Student Ambassadors
+                seluruh Indonesia.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="text-center text-lg-start mb-4">
+              <h5 class="fw-bold">
+                <i class="fas fa-sparkles text-warning me-2"></i>Daily
+                Inspiration
+              </h5>
+              <p class="small text-muted">
+                Inspirasi harian untuk tetap produktif
+              </p>
+            </div>
+            <div class="row g-4" id="motivation-container">
+              <div class="col-12 text-center py-4">
+                <div class="spinner-border text-primary" role="status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center mb-5">
+          <h4 class="text-primary fw-bold">Portofolio</h4>
+          <h2 class="fw-bold">Project & Pengalaman</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="d-flex justify-content-between mb-3">
+                <span
+                  class="badge bg-soft-blue text-primary px-3 py-2 rounded-pill"
+                  >Community</span
+                >
+                <small class="text-muted">September 2025 - Februari 2026</small>
+              </div>
+              <h5 class="fw-bold">Top 20 Google Student Ambassador</h5>
+              <img
+                src="assets/gsa.png"
+                class="img-fluid rounded-4 my-3 shadow-sm"
+                alt="GSA"
+              />
+              <p class="text-muted small">
+                Berhasil terpilih sebagai Top 20 Gemini Achiever dari 800
+                partisipan di program Google Student Ambassador. Atas prestasi
+                ini, mendapatkan undangan eksklusif untuk mengikuti workshop di
+                Google Office Jakarta dan seremoni kelulusan, menjalin jejaring
+                dengan mahasiswa berprestasi se-Indonesia, serta mendapatkan
+                dukungan penuh dari Google dalam menginisiasi adopsi teknologi
+                AI di lingkungan kampus.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="d-flex justify-content-between mb-3">
+                <span
+                  class="badge bg-soft-blue text-primary px-3 py-2 rounded-pill"
+                  >Public Speaking</span
+                >
+                <small class="text-muted">Desember 2025</small>
+              </div>
+              <h5 class="fw-bold">Main Speaker: The Nexus Launchpad</h5>
+              <img
+                src="assets/main.png"
+                class="img-fluid rounded-4 my-3 shadow-sm"
+                alt="GSA"
+              />
+              <p class="text-muted small">
+                Menjadi pembicara utama dalam event "The Nexus Launchpad" yang
+                dihadiri oleh 160+ partisipan. Keberhasilan acara ini membawa
+                event tersebut masuk ke dalam kategori Largest Event yang
+                membahas Gemini dan AI Mode, membuktikan kemampuan dalam
+                menyampaikan materi teknis secara komunikatif dan inspiratif
+                kepada audiens yang luas.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="d-flex justify-content-between mb-3">
+                <span
+                  class="badge bg-soft-blue text-primary px-3 py-2 rounded-pill"
+                  >Internship</span
+                >
+                <small class="text-muted">Januari - Februari 2026</small>
+              </div>
+              <h5 class="fw-bold">UI/UX Designer @ CAZH</h5>
+              <img
+                src="assets/intern-cazh.png"
+                class="img-fluid rounded-4 my-3 shadow-sm"
+                alt="GSA"
+              />
+              <p class="text-muted small">
+                Melakukan design pada website CPA (Cazh Partner) untuk
+                meningkatkan user experience dan visual interface yang lebih
+                modern.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="d-flex justify-content-between mb-3">
+                <span
+                  class="badge bg-soft-blue text-primary px-3 py-2 rounded-pill"
+                  >Teaching</span
+                >
+                <small class="text-muted">September 2025 - Sekarang</small>
+              </div>
+              <h5 class="fw-bold">Asisten Praktikum</h5>
+              <img
+                src="assets/asprak.png"
+                class="img-fluid rounded-4 my-3 shadow-sm"
+                alt="GSA"
+              />
+              <p class="text-muted small">
+                Membimbing mahasiswa dalam memahami konsep Object-Oriented
+                Programming (Java) dan memberikan penilaian praktikum.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="d-flex justify-content-between mb-3">
+                <span
+                  class="badge bg-soft-blue text-primary px-3 py-2 rounded-pill"
+                  >Leadership</span
+                >
+                <small class="text-muted">Oktober 2025 - Januari 2026</small>
+              </div>
+              <h5 class="fw-bold">
+                Project Manager - Website Lost & Found TUP
+              </h5>
+              <img
+                src="assets/pmlf.png"
+                class="img-fluid rounded-4 my-3 shadow-sm"
+                alt="GSA"
+              />
+              <p class="text-muted small">
+                Memimpin tim lintas fungsi dalam pengembangan sistem pencarian
+                barang hilang (Lost & Found) untuk Telkom University Purwokerto.
+                Melalui kepemimpinan yang terstruktur dan manajemen proyek yang
+                efektif, proyek ini berhasil diselesaikan dengan sukses dan
+                resmi terdaftar dalam Hak Kekayaan Intelektual (HKI).
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="d-flex justify-content-between mb-3">
+                <span
+                  class="badge bg-soft-blue text-primary px-3 py-2 rounded-pill"
+                  >Development</span
+                >
+                <small class="text-muted">Maret 2026</small>
+              </div>
+              <h5 class="fw-bold">
+                Learning Experience Strategist - Google Developer Groups on
+                Campus TUP
+              </h5>
+              <img
+                src="assets/gdgoc.png"
+                class="img-fluid rounded-4 my-3 shadow-sm"
+                alt="GSA"
+              />
+              <p class="text-muted small">
+                Menyusun kurikulum dan strategi pembelajaran yang inovatif untuk
+                memastikan pengalaman belajar yang interaktif dan menyenangkan
+                bagi anggota komunitas. Selain itu, turut berkontribusi dalam
+                pengembangan aplikasi mobile dan web untuk manajemen panti
+                asuhan di Purwokerto bersama tim pengembang aplikasi platform.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="section-padding bg-white border-top">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <h2 class="fw-bold mb-4">Mari berkolaborasi!</h2>
+            <p class="text-muted mb-5">
+              Terbuka untuk diskusi dan berkolaborasi lainnya.
+            </p>
+            <div class="d-flex gap-4">
+              <a
+                href="https://www.linkedin.com/in/nisrina-amalia-iffatunnisa"
+                class="text-primary fs-3"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a
+                href="https://github.com/nisrinamalia"
+                class="text-primary fs-3"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/nisrinamla/"
+                class="text-primary fs-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form id="contactForm" class="row g-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control rounded-pill border-0 bg-light p-3"
+                  placeholder="Nama Anda"
+                />
+              </div>
+              <div class="col-md-6">
+                <input
+                  type="email"
+                  class="form-control rounded-pill border-0 bg-light p-3"
+                  placeholder="Email Anda"
+                />
+              </div>
+              <div class="col-12">
+                <textarea
+                  class="form-control border-0 bg-light p-3"
+                  rows="4"
+                  style="border-radius: 20px"
+                  placeholder="Pesan Anda"
+                ></textarea>
+              </div>
+              <div class="col-12">
+                <button
+                  type="submit"
+                  class="btn btn-primary-custom btn-custom w-100"
+                >
+                  Kirim Pesan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="text-center mt-5 pt-5 border-top text-muted small">
+          &copy; 2026 Nisrina Amalia Iffatunnisa Portfolio.
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // 1. Navbar Scroll Effect
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        if (window.scrollY > 50) nav.classList.add("scrolled");
+        else nav.classList.remove("scrolled");
+      });
+
+      // 2. Data Fallback (Bahasa Indonesia)
+      const fallbackMotivations = [
+        "Inovasi adalah kemampuan untuk melihat perubahan sebagai peluang.",
+        "Data menceritakan kisah, kamulah yang memberikan maknanya.",
+        "AI bukan menggantikan manusia, tapi memperkuat potensi kita.",
+        "Belajar dari kegagalan adalah kunci kesuksesan.",
+      ];
+
+      // 3. Render Cards
+      function renderCards(quotes) {
+        const container = document.getElementById("motivation-container");
+        container.innerHTML = "";
+
+        quotes.forEach((text) => {
+          container.innerHTML += `
+        <div class="col-md-6">
+          <div class="motivation-card shadow-sm">
+            <i class="fas fa-quote-right text-primary"></i>
+            <p class="quote-text mb-0 small fw-medium">"${text}"</p>
+          </div>
+        </div>
+      `;
+        });
+      }
+
+      // 4. AJAX Fetch
+      async function fetchMotivations() {
+        try {
+          const response = await fetch("https://dummyjson.com/quotes/random/4");
+          if (!response.ok) throw new Error();
+
+          const data = await response.json();
+
+          renderCards(data.map((item) => item.quote));
+        } catch {
+          renderCards(fallbackMotivations);
+        }
+      }
+
+      // 5. Load saat halaman dibuka
+      document.addEventListener("DOMContentLoaded", fetchMotivations);
+    </script>
+  </body>
+</html>
